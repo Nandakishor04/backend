@@ -7,3 +7,5 @@ resend
 pillow
 numpy<2
 tflite-runtime
+opencv-python-headless
+gunicorn
