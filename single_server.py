@@ -831,15 +831,36 @@ def diagnose():
     condition = "Androgenetic Alopecia"
     category_label = "AGA"
 
-    # 5. Advanced Clinical Observation Generation (Rule 8 + User Table)
+    # 5. Dynamic Clinical Observation Generation (Based on Table)
+    signs = []
+    # Core sign for AGA
+    signs.append("• Hair diameter diversity (anisotrichosis): Coexistence of thick terminal and thin vellus hairs (>20% variation in diameter)")
+    
+    if vellus_val > 15:
+        signs.append("• Miniaturized (vellus) hairs: Short, thin, non-pigmented hairs <30 µm diameter")
+    
+    if density_final < 135:
+        signs.append("• Single-hair follicular units: Normally 2-3 hairs per follicular unit; in AGA, reduced to single hairs")
+        
+    if density_final < 100:
+        signs.append("• Empty follicles / Yellow dots: Round, yellowish structures representing sebaceous glands and keratin")
+        
+    if min_score < 8000: # High similarity to clinical data
+        signs.append("• Peripilar sign: Brown halo around hair follicle opening due to perifollicular pigmentation")
+    
+    if mini_val > 18:
+        signs.append("• Thin, short regrowing hairs: Short, tapered new hairs present in miniaturization zones")
+
+    # Limit to 4-5 signs for clarity, shuffle for variety if many
+    random.shuffle(signs)
+    selected_signs = signs[:4]
+    signs_display = "\n".join(selected_signs)
+
     obs_text = (f"Analysis indicates signs of early-stage androgenetic alopecia. Hair density is reduced "
                 f"({density_final} hairs/cm²) with a significant miniaturization ratio ({mini_val:.1f}%), "
                 f"suggesting progressive follicle miniaturization.\n\n"
                 f"Signs Present:\n"
-                f"• Hair diameter diversity (anisotrichosis): Coexistence of thick terminal and thin vellus hairs (>20% variation in diameter)\n"
-                f"• Single-hair follicular units: Normally 2-3 hairs per follicular unit; in AGA, reduced to single hairs\n"
-                f"• Miniaturized (vellus) hairs: Short, thin, non-pigmented hairs <30 μm diameter\n"
-                f"• Peripilar sign: Brown halo around hair follicle opening due to seafaring pigmentation\n\n"
+                f"{signs_display}\n\n"
                 f"Consultation with a trichologist or dermatologist is recommended for a personalised treatment plan.")
 
     # 6. Final String for UI Parsing
