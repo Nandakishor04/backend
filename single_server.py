@@ -271,6 +271,9 @@ class History(Base):
     gender = Column(String(20))
     family_history = Column(String(255))
     duration = Column(String(100))
+    treatment_history = Column(String(255))
+    signs_present = Column(String(255))
+    doctor_comments = Column(String(255))
 
     owner = relationship("User")
 
@@ -901,17 +904,23 @@ def diagnose():
         p_gender = str(request.form.get("gender", ""))
         p_fam = str(request.form.get("family_history", ""))
         p_dur = str(request.form.get("duration", ""))
+        p_treat = str(request.form.get("treatment_history", ""))
+        p_signs = str(request.form.get("signs_present", ""))
+        p_doc = str(request.form.get("doctor_comments", ""))
         
         if safe_uid > 0:
             new_history = History(
-                user_id=safe_uid, 
-                diagnosis_result=diagnosis_str, 
+                user_id=safe_uid,
+                diagnosis_result=diagnosis_str,
                 image_path=filepath,
                 patient_name=p_name,
                 age=p_age,
                 gender=p_gender,
                 family_history=p_fam,
-                duration=p_dur
+                duration=p_dur,
+                treatment_history=p_treat,
+                signs_present=p_signs,
+                doctor_comments=p_doc
             )
             db.add(new_history)
             db.commit()
@@ -925,6 +934,14 @@ def diagnose():
         "diagnosis": diagnosis_str,
         "confidence": "{:.4f}".format(float(gen_confidence)),
         "image_url": filepath,
+        "patient_name": p_name,
+        "age": p_age,
+        "gender": p_gender,
+        "family_history": p_fam,
+        "duration": p_dur,
+        "treatment_history": p_treat,
+        "signs_present": p_signs,
+        "doctor_comments": p_doc,
         "metrics": {
             "similarity": int(min_score),
             "match_file": match_file,
@@ -994,7 +1011,10 @@ def get_user_history():
                 "age": item.age,
                 "gender": item.gender,
                 "family_history": item.family_history,
-                "duration": item.duration
+                "duration": item.duration,
+                "treatment_history": item.treatment_history,
+                "signs_present": item.signs_present,
+                "doctor_comments": item.doctor_comments
             })
         return jsonify({"status": "success", "history": results})
     except Exception as e:
