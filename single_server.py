@@ -982,6 +982,31 @@ def get_user_history():
     finally:
         db.close()
 
+@app.route("/delete_history", methods=["POST"])
+def delete_history():
+    data = parse_request(request)
+    item_id = data.get("id")
+    if not item_id:
+        return jsonify({"status": "error", "message": "id required"}), 400
+    
+    db = SessionLocal()
+    try:
+        item = db.query(History).filter(History.id == int(item_id)).first()
+        if item:
+            db.delete(item)
+            db.commit()
+            if item.image_path and os.path.exists(item.image_path):
+                try:
+                    os.remove(item.image_path)
+                except Exception: pass
+            return jsonify({"status": "success", "message": "History deleted permanently"})
+        return jsonify({"status": "error", "message": "Item not found"}), 404
+    except Exception as e:
+        print(f"DELETE HISTORY ERROR: {e}")
+        return jsonify({"status": "error", "message": str(e)}), 500
+    finally:
+        db.close()
+
 if __name__ == "__main__":
     def port_available(port: int) -> bool:
         s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
