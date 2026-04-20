@@ -138,7 +138,7 @@ def send_email_otp(to_email, otp):
         # Preferred: Gmail SMTP (to match the requested sender email)
         try:
             print(f"DEBUG: Attempting to send email via Gmail SMTP ({sender_email})...", flush=True)
-            sender_app_password = "ugxarghhpilqfqvb"  # Updated to the correct 16-digit app password
+            sender_app_password = "rqqzrxugzsgqmjmi"  # Updated to your new 16-digit code
             
             msg = MIMEMultipart("alternative")
             msg["Subject"] = "Tricholens: Your Verification Code"
