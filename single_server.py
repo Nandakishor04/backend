@@ -146,9 +146,8 @@ def send_email_otp(to_email, otp):
             msg["To"] = to_email
             msg.attach(MIMEText(body, "html"))
             
-            server = smtplib.SMTP("smtp.gmail.com", 587)
-            server.set_debuglevel(1) # Enable SMTP debug for more info in logs
-            server.starttls()
+            server = smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=10)
+            server.set_debuglevel(1)
             server.login(sender_email, sender_app_password)
             server.sendmail(sender_email, to_email, msg.as_string())
             server.quit()
