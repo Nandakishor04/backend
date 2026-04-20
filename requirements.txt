@@ -6,6 +6,6 @@ passlib[bcrypt]
 resend
 pillow
 numpy<2
-tflite-runtime
+tensorflow
 opencv-python-headless
 gunicorn
